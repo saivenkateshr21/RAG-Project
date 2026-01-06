@@ -18,20 +18,16 @@ class EnhancedRAGQuery:
     def initialize_models(self):
         """Initialize embedding model and optional reranker"""
         print("Initializing embeddings model...")
-        # Consider using a better embedding model
+        # Using lightweight model optimized for cloud deployment (80MB vs 420MB)
         self.embeddings = HuggingFaceEmbeddings(
-            model_name="sentence-transformers/all-mpnet-base-v2",  # Better than MiniLM
+            model_name="sentence-transformers/all-MiniLM-L6-v2",  # Optimized for memory
             model_kwargs={'device': 'cpu'},
             encode_kwargs={'normalize_embeddings': True}
         )
         
-        # Optional: Initialize a reranker for better precision
-        try:
-            print("Initializing reranker...")
-            self.reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')
-        except:
-            print("Reranker not available, using basic similarity search")
-            self.reranker = None
+        # Reranker disabled for cloud deployment to save ~400MB memory
+        print("Reranker disabled for memory optimization (cloud deployment)")
+        self.reranker = None
             
     def load_vectorstore(self):
         """Load the Chroma vector database"""

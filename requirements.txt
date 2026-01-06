@@ -4,14 +4,15 @@ langchain-community>=0.0.20
 langchain-huggingface>=0.0.1
 
 # Vector Database
-chromadb>=0.4.22
+chromadb==0.4.22
 
-# ML Models and Embeddings
-sentence-transformers>=2.3.0
-transformers>=4.36.0
-accelerate>=0.25.0
-torch>=2.1.0
-bitsandbytes>=0.41.0
+# ML Models and Embeddings (Optimized for Cloud Deployment)
+sentence-transformers==2.3.1
+transformers==4.36.2
+
+# PyTorch - CPU only version (much smaller than GPU version)
+# Note: For local development with GPU, use: torch>=2.1.0
+torch==2.1.0
 
 # Web Framework
 streamlit>=1.32.0

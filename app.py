@@ -37,13 +37,19 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# Cache the RAG initialization to prevent reloading on every rerun
+@st.cache_resource
+def initialize_rag_system():
+    """Initialize and cache the RAG system to optimize memory usage"""
+    rag = EnhancedRAGQuery()
+    rag.initialize_models()
+    rag.load_vectorstore()
+    return rag
+
 # Session state initialization for the RAG system
 if 'rag' not in st.session_state:
     with st.spinner("Initializing AI Models... This may take a moment."):
-        rag = EnhancedRAGQuery()
-        rag.initialize_models()
-        rag.load_vectorstore()
-        st.session_state.rag = rag
+        st.session_state.rag = initialize_rag_system()
 
 def main():
     # Header Section
@@ -53,7 +59,7 @@ def main():
     # Sidebar
     with st.sidebar:
         st.header("Search Parameters")
-        k_value = st.slider("Depth of Search (k)", min_value=1, max_value=20, value=8)
+        k_value = st.slider("Depth of Search (k)", min_value=1, max_value=15, value=5)
         threshold = st.slider("Relevance Score Threshold", min_value=0.0, max_value=1.0, value=0.1, step=0.05)
         
         st.divider()
